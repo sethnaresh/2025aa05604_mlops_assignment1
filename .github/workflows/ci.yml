@@ -17,12 +17,13 @@ defaults:
     shell: bash
 
 env:
+  # Python 3.13.5 is not offered for ubuntu-latest (26.04), so the jobs name 24.04.
   PYTHON_VERSION: "3.13.5"
   IMAGE: heart-disease-api:1.0.0
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -38,7 +39,7 @@ jobs:
 
   test:
     needs: lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -66,7 +67,7 @@ jobs:
 
   train:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -122,7 +123,7 @@ jobs:
 
   docker:
     needs: train
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7

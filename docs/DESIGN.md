@@ -1,6 +1,6 @@
 # Design and interface contract
 
-Student: `<STUDENT NAME / ID>`. Repository: `<GITHUB REPO URL>`.
+Student: `<STUDENT NAME / ID>`. Repository: <https://github.com/sethnaresh/2025aa05604_mlops_assignment1>.
 
 This document is the agreement between the people building the project. If the code and this
 document disagree, fix one of them in the same change.

@@ -4,7 +4,7 @@ A classifier trained on the UCI Heart Disease data (Cleveland), served by a Fast
 experiment tracking, tests, CI, Kubernetes manifests and Prometheus/Grafana monitoring.
 
 - **Student:** `<STUDENT NAME / ID>`
-- **Repository:** `<GITHUB REPO URL>`
+- **Repository:** <https://github.com/sethnaresh/2025aa05604_mlops_assignment1>
 - **Course:** MLOps (AIMLCZG523), Assignment 01
 
 This is a teaching project, not a medical device. Do not use it for clinical decisions.

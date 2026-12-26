@@ -200,7 +200,7 @@ set_up_styles()
 doc.add_heading("Heart disease risk prediction: an end-to-end MLOps pipeline", 0)
 para("Machine Learning Operations (AIMLCZG523), Assignment 01")
 para("**Student:** <STUDENT NAME / ID>")
-para("**Code repository:** <GITHUB REPO URL>")
+para("**Code repository:** https://github.com/sethnaresh/2025aa05604_mlops_assignment1")
 para("**Video:** <VIDEO LINK>")
 
 heading("1. Project overview")
@@ -380,7 +380,8 @@ para(
     "The model is saved with joblib as one Pipeline, next to a metadata file holding the threshold, "
     "metrics, library versions and the model's checksum. The loader refuses a model whose checksum "
     f"does not match. The version, {meta['model_version']}, includes part of that checksum, and "
-    "training twice with the same data and seed gives the same version."
+    "training twice on the same machine gives the same version. Training on Linux gave the same scores "
+    "to three decimals but a different checksum, so the version identifies the saved file, not its quality."
 )
 para(
     "The pytest suite covers cleaning, features, evaluation, training, prediction, the API and "
