@@ -254,7 +254,7 @@ para(
     "only one of the four sites with nearly complete columns. The download script checks the "
     "file's SHA-256 checksum, so a changed or truncated file is rejected."
 )
-picture(FIGURES / "class_balance.png", "Class balance: 164 without disease, 139 with.", 9.5)
+picture(FIGURES / "class_balance.png", "Class balance: 164 without disease, 139 with.", 7.5)
 bullets(
     "**Class balance.** 54.1% have no disease and 45.9% do. No resampling is needed, but accuracy "
     "only means something above 54.1%.",
@@ -276,7 +276,7 @@ para(
     "treated as amounts. Only 97 of the 303 patients are women, so results for women are less "
     "certain."
 )
-picture(FIGURES / "correlation_heatmap.png", "Correlation between ordered features.", 11.5)
+picture(FIGURES / "correlation_heatmap.png", "Correlation between ordered features.", 10)
 
 # ---------------------------------------------------------------- Modelling
 heading("5. Features and models")
@@ -371,7 +371,7 @@ picture(
 picture(
     SHOTS / "mlflow_final_run.png",
     "MLflow: the final run, with its metrics and registered model version.",
-    9.5,
+    7.5,
 )
 
 # ---------------------------------------------------------------- Packaging
@@ -399,7 +399,7 @@ table(
     [2.0, 8.4, 5.8],
 )
 picture(SHOTS / "ci_success.png", "A successful CI run.")
-picture(SHOTS / "ci_artifacts.png", "Artifacts uploaded by the run.")
+picture(SHOTS / "ci_artifacts.png", "Artifacts uploaded by the run.", 11)
 
 # ---------------------------------------------------------------- API
 heading("8. The API and its container")
@@ -423,7 +423,7 @@ para(
     "The smoke test sends a high-risk, a low-risk and an invalid patient to the running container."
 )
 picture(SHOTS / "docker_smoke_test.png", "The container answering the smoke test.")
-picture(SHOTS / "swagger_ui.png", "Interactive API documentation.")
+picture(SHOTS / "swagger_ui.png", "Interactive API documentation.", 10)
 
 # ---------------------------------------------------------------- Kubernetes
 heading("9. Deployment to Kubernetes")
@@ -472,8 +472,8 @@ para(
     "cholesterol raised those two scores to 1.15 and 1.67, while the others ended below 0.2."
 )
 picture(SHOTS / "prometheus_targets.png", "Prometheus scraping the API.")
-picture(SHOTS / "grafana_dashboard.png", "Dashboard with normal traffic.")
-picture(SHOTS / "grafana_drift.png", "Drift scores after the shifted traffic.")
+picture(SHOTS / "grafana_dashboard.png", "Dashboard with normal traffic.", 13.5)
+picture(SHOTS / "grafana_drift.png", "Drift scores after the shifted traffic.", 13.5)
 
 # ---------------------------------------------------------------- Limits
 heading("11. Limitations and next steps")
