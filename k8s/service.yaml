@@ -1,0 +1,16 @@
+# On Docker Desktop a LoadBalancer is reachable at http://localhost:8080. In a public cloud
+# the same manifest would get an external IP address.
+apiVersion: v1
+kind: Service
+metadata:
+  name: heart-disease-api
+  labels:
+    app: heart-disease-api
+spec:
+  type: LoadBalancer
+  selector:
+    app: heart-disease-api
+  ports:
+    - name: http
+      port: 8080 # 8000 stays free for docker compose
+      targetPort: http # containerPort 8000 in deployment.yaml

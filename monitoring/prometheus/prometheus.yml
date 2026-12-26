@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s # short, so a live demonstration updates quickly; 15s-60s is usual
+  evaluation_interval: 5s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: heart-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"] # the service name in docker-compose.yml

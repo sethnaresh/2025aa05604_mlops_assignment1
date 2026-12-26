@@ -1,0 +1,32 @@
+# Alerts are visible at http://localhost:9090/alerts. No Alertmanager is configured, so
+# nothing is sent anywhere.
+groups:
+  - name: heart-api
+    rules:
+      - alert: HeartApiDown
+        expr: up{job="heart-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Prometheus cannot reach the API at {{ $labels.instance }}
+
+      # Only /predict counts: frequent health checks and scrapes would hide its errors.
+      # "or vector(0)" gives 0, not "no data", while there has been no 5xx response.
+      - alert: HeartApiHighErrorRate
+        expr: >-
+          (sum(rate(heart_api_requests_total{endpoint="/predict",status=~"5.."}[5m])) or vector(0))
+          / sum(rate(heart_api_requests_total{endpoint="/predict"}[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: More than 5% of /predict requests fail with a server error
+
+      - alert: HeartInputDrift
+        expr: abs(heart_input_drift_score) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Recent values of {{ $labels.feature }} differ from the training data

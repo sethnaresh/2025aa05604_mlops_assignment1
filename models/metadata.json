@@ -1,0 +1,98 @@
+{
+  "release": "1.0.0",
+  "model_name": "logreg_raw",
+  "threshold": 0.3160507576281403,
+  "feature_names": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "training_stats": {
+    "age": {
+      "mean": 54.549586776859506,
+      "std": 8.996980811858668,
+      "min": 29.0,
+      "max": 77.0
+    },
+    "trestbps": {
+      "mean": 130.95867768595042,
+      "std": 17.62255094981059,
+      "min": 94.0,
+      "max": 200.0
+    },
+    "chol": {
+      "mean": 249.8388429752066,
+      "std": 52.846866965160125,
+      "min": 126.0,
+      "max": 564.0
+    },
+    "thalach": {
+      "mean": 149.96280991735537,
+      "std": 22.68644881215342,
+      "min": 71.0,
+      "max": 202.0
+    },
+    "oldpeak": {
+      "mean": 0.9991735537190083,
+      "std": 1.122940410162031,
+      "min": 0.0,
+      "max": 6.2
+    },
+    "ca": {
+      "mean": 0.6099585062240664,
+      "std": 0.8834970750401078,
+      "min": 0.0,
+      "max": 3.0
+    }
+  },
+  "best_params": {
+    "model__alpha": 1.0,
+    "model__class_weight": "balanced"
+  },
+  "cv_metrics": {
+    "accuracy": 0.8593537414965986,
+    "precision": 0.8697348418172217,
+    "recall": 0.8280632411067194,
+    "f1": 0.8443684770514037,
+    "roc_auc": 0.9081996103735236,
+    "roc_auc_std": 0.018413982911023707
+  },
+  "oof_metrics_at_threshold": {
+    "accuracy": 0.8016528925619835,
+    "precision": 0.7299270072992701,
+    "recall": 0.9009009009009009,
+    "f1": 0.8064516129032258,
+    "roc_auc": 0.9051647066914241
+  },
+  "test_metrics": {
+    "accuracy": 0.819672131147541,
+    "precision": 0.7297297297297297,
+    "recall": 0.9642857142857143,
+    "f1": 0.8307692307692308,
+    "roc_auc": 0.9577922077922079
+  },
+  "n_train": 242,
+  "n_test": 61,
+  "data_sha256": "e81973d3356c231ed8903aab16f5faa72d9679eb8ef6dc98a602b25df3f5d23d",
+  "random_seed": 42,
+  "mlflow_run_id": "f4211ffcb6b14d30bc4f95265854d17c",
+  "trained_at": "2026-12-25T07:53:03+00:00",
+  "versions": {
+    "python": "3.13.5",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "model_sha256": "c95b9cc654deeb880aabbacc07d0680db425a0adf415b37c8d8e9ae7fe1b8e93",
+  "model_version": "1.0.0-c95b9cc6"
+}

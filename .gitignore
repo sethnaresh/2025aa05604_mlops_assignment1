@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Raw data is re-created by `python -m heart_disease.data`; the cleaned CSV is committed
+data/raw/*
+!data/raw/.gitkeep
+
+# MLflow tracking store and artifacts (CI uploads them per run)
+mlflow.db*
+mlartifacts/
+mlruns/
+
+# Local builds, secrets and certificates
+build/
+certs/
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

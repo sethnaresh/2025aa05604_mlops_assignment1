@@ -1,0 +1,12 @@
+# Allow-list: send only what the API image needs
+*
+!requirements-serve.txt
+!constraints.txt
+!src
+!models
+!build
+build/*
+!build/stub-model
+**/__pycache__
+**/*.pyc
+**/*.egg-info

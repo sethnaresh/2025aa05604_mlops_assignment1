@@ -1,0 +1,6 @@
+# Adds the lint and test tools used by CI.
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx2==2.18.2
+ruff==0.17.8

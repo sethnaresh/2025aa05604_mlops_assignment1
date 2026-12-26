@@ -1,0 +1,7 @@
+# LF everywhere, so file hashes are the same on Windows, Linux and in CI
+* text=auto eol=lf
+*.joblib binary
+*.png binary
+*.pdf binary
+*.docx binary
+*.mp4 binary

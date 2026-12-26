@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heart-disease-mlops"
+version = "1.0.0"
+description = "Heart disease risk classifier with a monitored prediction API"
+requires-python = "==3.13.*"
+# Dependencies live in requirements*.txt, which are the single source of pins.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["heart_disease"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["build", "mlartifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

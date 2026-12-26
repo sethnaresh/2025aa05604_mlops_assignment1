@@ -1,0 +1,21 @@
+# OPTIONAL, not part of the main path: service.yaml already exposes the API. This needs an
+# ingress controller such as ingress-nginx, which Docker Desktop does not include.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: heart-disease-api
+  labels:
+    app: heart-disease-api
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: heart.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: heart-disease-api
+                port:
+                  name: http

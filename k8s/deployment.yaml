@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heart-disease-api
+  labels:
+    app: heart-disease-api
+spec:
+  replicas: 2 # one pod can fail or be replaced while the other keeps answering
+  selector:
+    matchLabels:
+      app: heart-disease-api
+  template:
+    metadata:
+      labels:
+        app: heart-disease-api
+      annotations:
+        # Read by a Prometheus that is set up to discover pods in the cluster
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false # the API never calls Kubernetes
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001 # same as USER in the Dockerfile
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: heart-disease-api
+          image: heart-disease-api:1.0.0
+          imagePullPolicy: IfNotPresent # the image is local, not in a registry
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: LOG_LEVEL
+              value: INFO
+          # Startup: allow up to 60 s to import the libraries and load the model.
+          # The other two probes begin only after it succeeds.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          # Liveness: restart the container if the process stops answering.
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          # Readiness: send traffic to the pod only while the model is loaded.
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp # the only writable place
+      volumes:
+        - name: tmp
+          emptyDir: {}

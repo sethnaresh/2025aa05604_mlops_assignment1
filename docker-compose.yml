@@ -1,0 +1,36 @@
+# API with Prometheus and Grafana, for the monitoring demonstration.
+#   docker compose up -d --no-build      uses the image already built
+# Ports are published on 127.0.0.1 only, so other machines on the network cannot reach them.
+name: heart-disease
+
+services:
+  api:
+    image: heart-disease-api:1.0.0
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DRIFT_WINDOW: ${DRIFT_WINDOW:-100}
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    depends_on:
+      - prometheus
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      # Local demonstration default. Set your own in .env (see .env.example).
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro

@@ -1,0 +1,11 @@
+# Everything needed to run the project: data, EDA, training, inference and API.
+#   pip install -r requirements.txt      (run from the repository root)
+-r requirements-serve.txt
+mlflow==3.19.0
+matplotlib==3.11.2
+seaborn==0.13.2
+ipykernel==7.4.0
+nbconvert==7.18.0
+nbformat==5.11.1
+# Installs this repository's src/heart_disease package in editable mode.
+-e .
